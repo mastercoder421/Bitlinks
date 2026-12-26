@@ -1,4 +1,4 @@
-# BitLinks - [Live Demo](https://vercel.com/mastercoder421s-projects/bitlinks)
+# BitLinks - [Live Demo](https://bitlinks-mauve-iota.vercel.app/)
 
 A simple, straightforward URL shortener built with **Next.js (App Router)**, **Tailwind CSS**, and **MongoDB**.
 
