@@ -86,13 +86,11 @@ Create a `.env.local` file in the project root:
 
 ```env
 MONGODB_URI=your_mongodb_connection_string
-NEXT_PUBLIC_URI=http://localhost:3000
 ```
 
 | Variable | Description |
 | :--- | :--- |
 | `MONGODB_URI` | MongoDB connection URI. Data is stored in the `bitlinks` database under the `url` collection. |
-| `NEXT_PUBLIC_URI` | Public base URL used by the `/shorten` page when calling the API and displaying the generated link. |
 
 ### 4. Run the development server
 
