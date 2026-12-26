@@ -1,37 +1,151 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# BitLinks
+
+A simple, straightforward URL shortener built with **Next.js (App Router)**, **Tailwind CSS**, and **MongoDB**.
+
+## Screenshots
+
+### Home Page
+![BitLinks Home Page](docs/screenshots/home.png)
+
+### Shorten URL Page
+![BitLinks URL Shortener](docs/screenshots/shorten.png)
+
+### Mobile View
+| Home | Navigation Menu |
+| :---: | :---: |
+| <img src="docs/screenshots/mobile-home.png" alt="BitLinks Mobile Home" width="280" /> | <img src="docs/screenshots/mobile-menu.png" alt="BitLinks Mobile Menu" width="280" /> |
+
+## Features
+
+- **Custom Short URLs** — Choose your preferred short alias for any URL.
+- **Duplicate Check** — Prevents overwriting an existing short alias in MongoDB.
+- **Instant Redirects** — Dynamic `GET /[shorturl]` route looks up the alias in MongoDB and redirects to the target URL (falls back to `/` if not found).
+- **Responsive Design** — Works on desktop and mobile with a slide-out navigation drawer.
+
+## Tech Stack
+
+- **Framework:** [Next.js 16](https://nextjs.org/) (App Router, Turbopack, React Compiler)
+- **UI:** [React 19](https://react.dev/), [Tailwind CSS 4](https://tailwindcss.com/), `next/font` (Geist)
+- **Database:** [MongoDB](https://www.mongodb.com/) (`mongodb` Node.js driver v8)
+
+## Project Structure
+
+```text
+url_shortener/
+├── docs/
+│   └── screenshots/        # README preview screenshots
+├── lib/
+│   └── mongodb.js          # Shared MongoDB client connection
+├── public/
+│   └── office.png          # Hero illustration on the home page
+└── src/
+    └── app/
+        ├── [shorturl]/
+        │   └── route.js    # GET redirect handler for short URLs
+        ├── about/
+        │   └── page.js     # About page (placeholder)
+        ├── api/
+        │   └── generate/
+        │       └── route.js # POST endpoint to save a new short URL
+        ├── components/
+        │   └── Navbar.jsx  # Sticky responsive navbar with mobile drawer
+        ├── contact/
+        │   └── page.js     # Contact page (placeholder)
+        ├── shorten/
+        │   └── page.js     # Form page to generate short URLs
+        ├── globals.css
+        ├── layout.js
+        └── page.js         # Landing page
+```
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/mastercoder421/Bitlinks.git
+cd Bitlinks
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env.local` file in the project root:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+NEXT_PUBLIC_URI=http://localhost:3000
+```
+
+| Variable | Description |
+| :--- | :--- |
+| `MONGODB_URI` | MongoDB connection URI. Data is stored in the `bitlinks` database under the `url` collection. |
+| `NEXT_PUBLIC_URI` | Public base URL used by the `/shorten` page when calling the API and displaying the generated link. |
+
+### 4. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Build the app for production |
+| `npm run start` | Run the production server |
+| `npm run lint` | Run ESLint |
 
-## Learn More
+## API Reference
 
-To learn more about Next.js, take a look at the following resources:
+### `POST /api/generate`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Creates a new short URL mapping in MongoDB (`bitlinks.url`).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Request body:**
 
-## Deploy on Vercel
+```json
+{
+  "url": "https://example.com/some/very/long/path",
+  "shorturl": "my-link"
+}
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Success response:**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-"# Bitlinks" 
+```json
+{
+  "success": true,
+  "error": false,
+  "message": "URL generated successfully!"
+}
+```
+
+**Duplicate alias response:**
+
+```json
+{
+  "success": false,
+  "error": true,
+  "message": "URL already exists!"
+}
+```
+
+### `GET /[shorturl]`
+
+Looks up `shorturl` in MongoDB:
+- If found, redirects to the stored `url`.
+- If not found, redirects to `/`.
+
+## Notes
+
+- `/about` and `/contact` are currently placeholder pages.
+- The **Github** buttons link to `/github`, which does not yet have a dedicated page and falls through to the `[shorturl]` redirect route.
