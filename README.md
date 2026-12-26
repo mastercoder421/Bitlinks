@@ -10,6 +10,12 @@ A simple, straightforward URL shortener built with **Next.js (App Router)**, **T
 ### Shorten URL Page
 ![BitLinks URL Shortener](docs/screenshots/shorten.png)
 
+### About Page
+![BitLinks About Page](docs/screenshots/about.png)
+
+### Contact Page
+![BitLinks Contact Page](docs/screenshots/contact.png)
+
 ### Mobile View
 | Home | Navigation Menu |
 | :---: | :---: |
@@ -43,14 +49,15 @@ url_shortener/
         ├── [shorturl]/
         │   └── route.js    # GET redirect handler for short URLs
         ├── about/
-        │   └── page.js     # About page (placeholder)
+        │   └── page.js     # About page
         ├── api/
         │   └── generate/
         │       └── route.js # POST endpoint to save a new short URL
         ├── components/
+        │   ├── ContactForm.jsx # Client-side validated contact form
         │   └── Navbar.jsx  # Sticky responsive navbar with mobile drawer
         ├── contact/
-        │   └── page.js     # Contact page (placeholder)
+        │   └── page.js     # Contact page
         ├── shorten/
         │   └── page.js     # Form page to generate short URLs
         ├── globals.css
@@ -147,5 +154,5 @@ Looks up `shorturl` in MongoDB:
 
 ## Notes
 
-- `/about` and `/contact` are currently placeholder pages.
+- The Contact form uses client-side validation and confirmation only; it is not yet connected to a backend email service.
 - The **Github** buttons link to `/github`, which does not yet have a dedicated page and falls through to the `[shorturl]` redirect route.
